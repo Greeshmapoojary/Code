@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flask Sample</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Flask Sample Page</h1>
+      <p id="api-message">Loading message from API...</p>
+      <button id="refresh">Refresh</button>
+    </main>
+
+    <script>
+      async function loadMessage() {
+        try {
+          const res = await fetch('/api/hello');
+          const data = await res.json();
+          document.getElementById('api-message').textContent = data.message;
+        } catch (err) {
+          document.getElementById('api-message').textContent = 'Failed to load message.';
+        }
+      }
+
+      document.getElementById('refresh').addEventListener('click', loadMessage);
+      loadMessage();
+    </script>
+  </body>
+</html>
